@@ -1,0 +1,12 @@
+export enum AppColors {
+  PRIMARY = "#F4F1EA",
+  SECONDARY = "#C8B08A",
+  ACCENT = "#8C6F47",
+  BACKGROUND = "#070707",
+  SURFACE = "#111111",
+  TEXT_PRIMARY = "#F4F1EA",
+  TEXT_DARK = "#111111",
+  TEXT_MUTED = "#9A958E",
+  WHITE = "#FFFFFF",
+  BLACK = "#000000",
+}

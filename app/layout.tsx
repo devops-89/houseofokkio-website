@@ -1,22 +1,8 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import ThemeRegistry from "@/components/ThemeRegistry";
 import { CartProvider } from "@/store/CartContext";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
+import { silka, n27 } from "@/utils/font";
 
 export const metadata: Metadata = {
   title: "House of Okkio — Luxury 3D Eyewear Experience",
@@ -28,10 +14,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${jakarta.variable}`}
+      className={`${silka.variable} ${n27.variable}`}
       style={{ scrollBehavior: "smooth" }}
     >
-      <body style={{ backgroundColor: "#070707", color: "#F4F1EA" }}>
+      <body style={{ backgroundColor: "#F4F1EA", color: "#111111" }}>
         <ThemeRegistry>
           <CartProvider>{children}</CartProvider>
         </ThemeRegistry>

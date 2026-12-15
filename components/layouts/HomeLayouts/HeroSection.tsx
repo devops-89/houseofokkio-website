@@ -5,12 +5,12 @@ import Link from "next/link";
 import {
   Box,
   Typography,
-  Button,
   Stack,
   IconButton,
   Drawer,
   Tooltip,
 } from "@mui/material";
+import AppButton from "@/components/widgets/AppButton";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -381,7 +381,7 @@ export default function HeroSection() {
           sx={{ width: "100%", maxWidth: 760, alignItems: "center" }}
         >
           <Box sx={{ flex: 1, height: "1px", backgroundColor: "rgba(20,20,20,0.16)" }} />
-          <Button
+          <AppButton
             variant="contained"
             onClick={() =>
               addItem(activeProduct, frameColor.name, lensColor.name)
@@ -399,7 +399,7 @@ export default function HeroSection() {
             }}
           >
             GET YOURS — ${activeProduct.price}
-          </Button>
+          </AppButton>
           <Box sx={{ flex: 1, height: "1px", backgroundColor: "rgba(20,20,20,0.16)" }} />
         </Stack>
       </Box>
@@ -487,7 +487,7 @@ export default function HeroSection() {
           ))}
         </Stack>
 
-        <Button
+        <AppButton
           variant="contained"
           fullWidth
           onClick={() => {
@@ -502,7 +502,7 @@ export default function HeroSection() {
           }}
         >
           ADD TO BAG
-        </Button>
+        </AppButton>
       </Drawer>
     </Box>
   );

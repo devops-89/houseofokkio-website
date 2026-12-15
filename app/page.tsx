@@ -1,13 +1,22 @@
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import VisionSection from "@/components/VisionSection";
+import { Box } from "@mui/material";
+import Header from "@/components/widgets/Header";
+import HomeLayout from "@/components/layouts/HomeLayouts";
+import Footer from "@/components/widgets/Footer";
 
 export default function HomePage() {
   return (
-    <main>
+    <Box
+      sx={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
       <Header />
-      <HeroSection />
-      <VisionSection />
-    </main>
+      <Box component="main" sx={{ flexGrow: 1 }}>
+        <HomeLayout />
+      </Box>
+      <Footer />
+    </Box>
   );
 }

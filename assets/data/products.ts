@@ -3,7 +3,7 @@ import {
   CollectionCategory,
   EyewearSilhouette,
   ColorOption,
-} from "@/types/product";
+} from "@/utils/type";
 
 export type {
   EyewearProduct,
@@ -16,7 +16,7 @@ export const PRODUCTS: EyewearProduct[] = [
   {
     id: "okkio-01",
     slug: "classic-wayfarer",
-    name: "Okkio 01 — Classic Wayfarer",
+    name: "Classic Wayfarer",
     subtitle: "Architectural Acetate Silhouette",
     price: 380,
     silhouette: "wayfarer",
@@ -48,7 +48,7 @@ export const PRODUCTS: EyewearProduct[] = [
   {
     id: "okkio-02",
     slug: "modern-rectangle",
-    name: "Okkio 02 — Modern Rectangle",
+    name: "Modern Rectangle",
     subtitle: "Sharp Low-Profile Geometry",
     price: 410,
     silhouette: "rectangle",
@@ -78,7 +78,7 @@ export const PRODUCTS: EyewearProduct[] = [
   {
     id: "okkio-03",
     slug: "premium-aviator",
-    name: "Okkio 03 — Premium Aviator",
+    name: "Premium Aviator",
     subtitle: "Double-Bridge Titanium",
     price: 440,
     silhouette: "aviator",
@@ -108,7 +108,7 @@ export const PRODUCTS: EyewearProduct[] = [
   {
     id: "okkio-04",
     slug: "oversized-square",
-    name: "Okkio 04 — Oversized Square",
+    name: "Oversized Square",
     subtitle: "Bold Editorial Volume",
     price: 420,
     silhouette: "square",
@@ -138,7 +138,7 @@ export const PRODUCTS: EyewearProduct[] = [
   {
     id: "okkio-05",
     slug: "minimal-metal",
-    name: "Okkio 05 — Minimal Metal Frame",
+    name: "Minimal Metal Frame",
     subtitle: "Precision Wireframe",
     price: 395,
     silhouette: "metal",

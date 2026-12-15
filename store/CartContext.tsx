@@ -18,7 +18,7 @@ interface CartContextValue {
   addItem: (
     product: EyewearProduct,
     frameColor: string,
-    lensColor: string
+    lensColor: string,
   ) => void;
   removeItem: (index: number) => void;
   updateQuantity: (index: number, delta: number) => void;
@@ -42,7 +42,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           (item) =>
             item.product.id === product.id &&
             item.frameColor === frameColor &&
-            item.lensColor === lensColor
+            item.lensColor === lensColor,
         );
         if (existingIdx > -1) {
           const updated = [...prev];
@@ -56,7 +56,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       });
       setIsOpen(true);
     },
-    []
+    [],
   );
 
   const removeItem = useCallback((index: number) => {
@@ -67,16 +67,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setItems((prev) =>
       prev
         .map((item, i) =>
-          i === index ? { ...item, quantity: item.quantity + delta } : item
+          i === index ? { ...item, quantity: item.quantity + delta } : item,
         )
-        .filter((item) => item.quantity > 0)
+        .filter((item) => item.quantity > 0),
     );
   }, []);
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
-    0
+    0,
   );
 
   return (
