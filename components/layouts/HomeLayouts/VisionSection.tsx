@@ -128,8 +128,7 @@ export default function VisionSection() {
       sx={{
         backgroundColor: AppColors.PRIMARY,
         color: AppColors.TEXT_DARK,
-        pt: { xs: 10, md: 15 },
-        pb: { xs: 6, md: 8 },
+        py: { xs: 10, md: 16 },
         px: { xs: 2, md: 4 },
         overflow: "hidden",
       }}
@@ -145,7 +144,7 @@ export default function VisionSection() {
             <motion.div
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
               <Typography
@@ -166,7 +165,7 @@ export default function VisionSection() {
                 sx={{
                   fontFamily: "var(--font-serif)",
                   fontWeight: 400,
-                  fontSize: { xs: "2.35rem", sm: "2.95rem", md: "3.5rem" },
+                  fontSize: { xs: "36px", sm: "46px", md: "56px" },
                   lineHeight: 1.05,
                   letterSpacing: "-0.02em",
                   color: AppColors.TEXT_DARK,
@@ -186,7 +185,7 @@ export default function VisionSection() {
                 variant="body1"
                 sx={{
                   color: "rgba(17, 17, 17, 0.72)",
-                  fontSize: { xs: "0.95rem", md: "1rem" },
+                  fontSize: { xs: "15px", md: "16px" },
                   lineHeight: 1.85,
                   mb: 4,
                 }}
@@ -310,7 +309,7 @@ export default function VisionSection() {
                 }}
                 initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
                 transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Box

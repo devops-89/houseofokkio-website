@@ -66,10 +66,11 @@ export default function Footer() {
               {[
                 { label: "Collections", href: "/#showcase" },
                 { label: "Manifesto", href: "/#about" },
-                { label: "Chapters", href: "/#story" },
-                { label: "Design Houses", href: "/#brands" },
                 { label: "Eye Care", href: "/#services" },
-                { label: "Journal", href: "/#journal" },
+                { label: "Gallery", href: "/#gallery" },
+                { label: "Testimonials", href: "/#testimonials" },
+                { label: "FAQ", href: "/#faq" },
+                { label: "Blog", href: "/blog" },
               ].map((item) => (
                 <Link
                   key={item.label}

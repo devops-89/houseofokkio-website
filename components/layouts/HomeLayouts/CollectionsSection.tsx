@@ -161,7 +161,7 @@ function StackingCollectionCard({
         }}
         initial={{ opacity: 0, y: 50, clipPath: "inset(8% 0% 8% 0%)" }}
         whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       >
         <Box
@@ -527,7 +527,7 @@ export default function CollectionsSection() {
                   variant="h2"
                   sx={{
                     fontFamily: "var(--font-serif)",
-                    fontSize: { xs: "2.3rem", sm: "2.9rem", md: "3.4rem" },
+                    fontSize: { xs: "36px", sm: "46px", md: "56px" },
                     lineHeight: 1.05,
                     color: AppColors.TEXT_DARK,
                     mb: 3,
@@ -541,7 +541,7 @@ export default function CollectionsSection() {
                   sx={{
                     color: "rgba(17, 17, 17, 0.72)",
                     lineHeight: 1.85,
-                    fontSize: { xs: "0.95rem", md: "1rem" },
+                    fontSize: { xs: "15px", md: "16px" },
                     mb: 4,
                   }}
                 >

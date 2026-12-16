@@ -1,85 +1,35 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  Box,
-  Container,
-  Grid,
-  Typography,
-  Stack,
-  Dialog,
-  IconButton,
-} from "@mui/material";
+import Link from "next/link";
+import { Box, Container, Grid, Typography, Stack } from "@mui/material";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
-import CloseIcon from "@mui/icons-material/Close";
+import { motion, AnimatePresence } from "framer-motion";
 import AppButton from "@/components/widgets/AppButton";
 import { AppColors } from "@/utils/enum";
-
-interface Article {
-  tag: string;
-  readTime: string;
-  title: string;
-  excerpt: string;
-  content: string[];
-  image: string;
-}
-
-const ARTICLES: Article[] = [
-  {
-    tag: "OPTICAL SCIENCE",
-    readTime: "4 MIN READ",
-    title: "Blue Light Glasses — Trend or Real Need?",
-    excerpt:
-      "Separating digital eye-strain myths from clinical Zeiss filter engineering for modern screen-heavy lifestyles.",
-    image: "/images/products/2.png",
-    content: [
-      "With daily screen exposure exceeding eight hours for most professionals, digital visual fatigue has become a defining optical challenge.",
-      "While generic tinted lenses offer minimal optical clarity, precision-coated Zeiss BlueGuard lenses attenuate high-energy visible blue light directly within the lens substrate — eliminating distracting purple reflections.",
-      "Paired with a proper binocular refraction test at our Sector 120 atelier, blue-light optics reduce accommodative strain and preserve crisp contrast throughout evening hours.",
-    ],
-  },
-  {
-    tag: "DESIGN PHILOSOPHY",
-    readTime: "5 MIN READ",
-    title: "The New Luxury: Quiet, Confident, Minimal",
-    excerpt:
-      "Why discerning collectors are trading loud logos for architectural proportions, balanced weight, and tonal restraint.",
-    image: "/images/products/3.png",
-    content: [
-      "True luxury rarely announces itself. Across Milan, Tokyo, and New Delhi, eyewear connoisseurs are gravitating toward frames defined by proportion, hinge integrity, and tactile finish rather than oversized monograms.",
-      "Quiet luxury eyewear relies on millimetre-accurate bridge geometry and subtle bevels that catch light naturally — elevating your presence without competing with it.",
-    ],
-  },
-  {
-    tag: "MATERIALS",
-    readTime: "4 MIN READ",
-    title: "Japanese Titanium & Italian Acetate",
-    excerpt:
-      "Inside the two noble materials behind every House of Okkio frame — from cured cellulose blocks to featherlight alloys.",
-    image: "/images/products/4.png",
-    content: [
-      "Italian cellulose acetate is derived from renewable cotton and wood pulp, cured for months so frames retain their lustre and never warp in humid climates.",
-      "Japanese beta-titanium, by contrast, delivers extraordinary tensile strength at nearly half the weight of stainless steel — ideal for minimalist rimless and wireframe silhouettes.",
-    ],
-  },
-];
+import { getLatestBlogs } from "@/assets/data/blogs";
 
 export default function JournalSection() {
-  const [activeArticle, setActiveArticle] = useState<Article | null>(null);
+  const posts = getLatestBlogs(3);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  if (!posts.length) return null;
+  const activePost = posts[activeIdx] || posts[0];
 
   return (
     <Box
       id="journal"
       component="section"
       sx={{
-        backgroundColor: "#FAF8F4",
-        color: AppColors.TEXT_DARK,
-        py: { xs: 10, md: 15 },
+        backgroundColor: AppColors.BACKGROUND,
+        color: AppColors.PRIMARY,
+        py: { xs: 10, md: 16 },
         px: { xs: 2, md: 4 },
-        borderTop: "1px solid rgba(17, 17, 17, 0.1)",
+        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >
       <Container maxWidth="lg">
+        {/* Header */}
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={3}
@@ -96,217 +46,298 @@ export default function JournalSection() {
                 color: AppColors.ACCENT,
                 display: "block",
                 mb: 1.5,
-                letterSpacing: "0.24em",
+                letterSpacing: "0.26em",
                 fontWeight: 600,
               }}
             >
-              THE OKKIO JOURNAL
+              OUR BLOG
             </Typography>
             <Typography
               variant="h2"
               sx={{
                 fontFamily: "var(--font-serif)",
-                fontSize: { xs: "2.3rem", sm: "2.9rem", md: "3.5rem" },
-                lineHeight: 1.04,
-                color: AppColors.TEXT_DARK,
+                fontSize: { xs: "36px", sm: "46px", md: "56px" },
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                color: AppColors.PRIMARY,
               }}
             >
-              Notes on Vision &amp; Craft
+              See Our{" "}
+              <Box component="span" sx={{ color: AppColors.ACCENT }}>
+                Latest Blog
+              </Box>
             </Typography>
           </Box>
-          <Typography
-            variant="body2"
-            sx={{
-              maxWidth: 380,
-              color: "rgba(17, 17, 17, 0.68)",
-              lineHeight: 1.75,
-            }}
+
+          <AppButton
+            component={Link}
+            href="/blog"
+            endIcon={<ArrowOutwardIcon sx={{ fontSize: 16 }} />}
           >
-            Perspectives on optical science, material provenance, and the
-            evolving language of personal style.
-          </Typography>
+            See More
+          </AppButton>
         </Stack>
 
-        <Grid container spacing={{ xs: 3, md: 4 }}>
-          {ARTICLES.map((article) => (
-            <Grid key={article.title} size={{ xs: 12, md: 4 }}>
-              <Box
-                onClick={() => setActiveArticle(article)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    setActiveArticle(article);
-                  }
-                }}
-                sx={{
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  border: "1px solid rgba(17, 17, 17, 0.12)",
-                  backgroundColor: AppColors.WHITE,
-                  cursor: "pointer",
-                  transition: "all 0.35s ease",
-                  "&:hover": {
-                    borderColor: AppColors.ACCENT,
-                    transform: "translateY(-4px)",
-                    boxShadow: "0 16px 36px rgba(17, 17, 17, 0.06)",
-                  },
-                }}
+        {/* Interactive Split Stage */}
+        <Grid container spacing={{ xs: 5, md: 7 }} sx={{ alignItems: "stretch" }}>
+          {/* Left: Interactive Headline Index */}
+          <Grid size={{ xs: 12, md: 5.5 }}>
+            <Box
+              sx={{
+                borderTop: "1px solid rgba(255, 255, 255, 0.12)",
+              }}
+            >
+              {posts.map((post, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <Box
+                    key={post.slug}
+                    component={Link}
+                    href={`/blog/${post.slug}`}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    onFocus={() => setActiveIdx(idx)}
+                    sx={{
+                      position: "relative",
+                      display: "block",
+                      py: { xs: 3, md: 3.5 },
+                      pl: { xs: 2, md: 3 },
+                      pr: 1,
+                      borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
+                      textDecoration: "none",
+                      color: "inherit",
+                      transform: isActive ? "translateX(8px)" : "translateX(0)",
+                      transition:
+                        "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease",
+                      borderBottomColor: isActive
+                        ? "rgba(191, 155, 108, 0.55)"
+                        : "rgba(255, 255, 255, 0.12)",
+                      "&::before": {
+                        content: '""',
+                        position: "absolute",
+                        left: 0,
+                        top: 0,
+                        bottom: 0,
+                        width: "2px",
+                        backgroundColor: AppColors.ACCENT,
+                        transform: isActive ? "scaleY(1)" : "scaleY(0)",
+                        transformOrigin: "top",
+                        transition:
+                          "transform 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
+                      },
+                    }}
+                  >
+                    <Stack
+                      direction="row"
+                      spacing={1.5}
+                      sx={{ alignItems: "center", mb: 1 }}
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: "0.72rem",
+                          letterSpacing: "0.2em",
+                          color: isActive
+                            ? AppColors.ACCENT
+                            : "rgba(244, 241, 234, 0.4)",
+                          fontWeight: 600,
+                          transition: "color 0.3s ease",
+                        }}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontSize: "0.68rem",
+                          letterSpacing: "0.16em",
+                          color: isActive
+                            ? "rgba(244, 241, 234, 0.78)"
+                            : "rgba(244, 241, 234, 0.42)",
+                          fontWeight: 600,
+                          transition: "color 0.3s ease",
+                        }}
+                      >
+                        {post.tag}
+                      </Typography>
+                    </Stack>
+
+                    <Stack
+                      direction="row"
+                      spacing={2}
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontFamily: "var(--font-serif)",
+                          fontSize: { xs: "1.35rem", md: "1.65rem" },
+                          lineHeight: 1.25,
+                          color: isActive
+                            ? AppColors.PRIMARY
+                            : "rgba(244, 241, 234, 0.58)",
+                          transition: "color 0.3s ease",
+                        }}
+                      >
+                        {post.title}
+                      </Typography>
+
+                      <ArrowOutwardIcon
+                        sx={{
+                          fontSize: 18,
+                          mt: 0.5,
+                          flexShrink: 0,
+                          color: isActive
+                            ? AppColors.ACCENT
+                            : "rgba(244, 241, 234, 0.28)",
+                          transform: isActive
+                            ? "translate(2px, -2px)"
+                            : "translate(0, 0)",
+                          transition:
+                            "color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+                        }}
+                      />
+                    </Stack>
+
+                    <Typography
+                      sx={{
+                        fontSize: "0.7rem",
+                        letterSpacing: "0.14em",
+                        color: "rgba(244, 241, 234, 0.4)",
+                        mt: 1.25,
+                      }}
+                    >
+                      {post.date} · {post.readTime}
+                    </Typography>
+                  </Box>
+                );
+              })}
+            </Box>
+          </Grid>
+
+          {/* Right: Live Editorial Preview Stage */}
+          <Grid size={{ xs: 12, md: 6.5 }} sx={{ display: "flex" }}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activePost.slug}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                style={{ width: "100%", height: "100%", display: "flex" }}
               >
-                <Box>
+                <Box
+                  component={Link}
+                  href={`/blog/${activePost.slug}`}
+                  sx={{
+                    position: "relative",
+                    display: "flex",
+                    flexDirection: "column",
+                    width: "100%",
+                    height: "100%",
+                    textDecoration: "none",
+                    color: "inherit",
+                    backgroundColor: AppColors.SURFACE,
+                    border: "1px solid rgba(255, 255, 255, 0.1)",
+                    transition:
+                      "border-color 0.35s ease, box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+                    "&:hover": {
+                      borderColor: "rgba(191, 155, 108, 0.5)",
+                      boxShadow: "0 24px 48px rgba(0, 0, 0, 0.45)",
+                    },
+                    "&:hover .stage-img": {
+                      transform: "scale(1.04)",
+                    },
+                    "&:hover .stage-arrow": {
+                      transform: "translate(3px, -3px)",
+                    },
+                  }}
+                >
                   <Box
                     sx={{
-                      height: 190,
-                      backgroundColor: "#EFECE4",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      p: 3,
-                      borderBottom: "1px solid rgba(17, 17, 17, 0.08)",
+                      position: "relative",
+                      flexGrow: 1,
+                      minHeight: { xs: 240, sm: 280, md: 300 },
+                      overflow: "hidden",
+                      backgroundColor: "#111110",
                     }}
                   >
                     <Box
                       component="img"
-                      src={article.image}
-                      alt={article.title}
+                      src={activePost.image}
+                      alt={activePost.title}
+                      className="stage-img"
                       sx={{
-                        maxWidth: "75%",
-                        maxHeight: "75%",
-                        objectFit: "contain",
+                        position: "absolute",
+                        inset: 0,
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        display: "block",
+                        transition:
+                          "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)",
                       }}
                     />
                   </Box>
-                  <Box sx={{ p: 3 }}>
+
+                  <Box sx={{ p: { xs: 3, md: 4 } }}>
+                    <Typography
+                      sx={{
+                        fontSize: { xs: "15px", md: "16px" },
+                        lineHeight: 1.65,
+                        color: "rgba(244, 241, 234, 0.78)",
+                        mb: 2.5,
+                      }}
+                    >
+                      {activePost.excerpt}
+                    </Typography>
+
                     <Stack
                       direction="row"
-                      sx={{ justifyContent: "space-between", mb: 1.5 }}
+                      sx={{
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
                     >
-                      <Typography
-                        variant="overline"
-                        sx={{ color: AppColors.ACCENT, fontSize: "0.64rem" }}
-                      >
-                        {article.tag}
-                      </Typography>
-                      <Typography
-                        variant="caption"
+                      <Stack
+                        direction="row"
+                        spacing={0.8}
                         sx={{
-                          color: "rgba(17, 17, 17, 0.5)",
-                          fontSize: "0.68rem",
+                          alignItems: "center",
+                          color: AppColors.ACCENT,
+                          fontSize: "0.75rem",
+                          letterSpacing: "0.2em",
+                          fontWeight: 600,
                         }}
                       >
-                        {article.readTime}
+                        <span>READ FULL ESSAY</span>
+                        <ArrowOutwardIcon
+                          className="stage-arrow"
+                          sx={{
+                            fontSize: 15,
+                            transition:
+                              "transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)",
+                          }}
+                        />
+                      </Stack>
+
+                      <Typography
+                        sx={{
+                          fontSize: "0.72rem",
+                          letterSpacing: "0.18em",
+                          color: "rgba(244, 241, 234, 0.45)",
+                        }}
+                      >
+                        {String(activeIdx + 1).padStart(2, "0")} /{" "}
+                        {String(posts.length).padStart(2, "0")}
                       </Typography>
                     </Stack>
-                    <Typography
-                      variant="h5"
-                      sx={{
-                        fontFamily: "var(--font-serif)",
-                        fontSize: "1.45rem",
-                        lineHeight: 1.25,
-                        mb: 1.5,
-                        color: AppColors.TEXT_DARK,
-                      }}
-                    >
-                      {article.title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        color: "rgba(17, 17, 17, 0.68)",
-                        lineHeight: 1.7,
-                        fontSize: "0.86rem",
-                      }}
-                    >
-                      {article.excerpt}
-                    </Typography>
                   </Box>
                 </Box>
-
-                <Box sx={{ px: 3, pb: 3 }}>
-                  <AppButton
-                    variant="text"
-                    endIcon={<ArrowOutwardIcon sx={{ fontSize: 15 }} />}
-                    sx={{
-                      px: 0,
-                      color: AppColors.ACCENT,
-                      fontSize: "0.72rem",
-                      "&:hover": { backgroundColor: "transparent", opacity: 0.8 },
-                    }}
-                  >
-                    Read Article
-                  </AppButton>
-                </Box>
-              </Box>
-            </Grid>
-          ))}
+              </motion.div>
+            </AnimatePresence>
+          </Grid>
         </Grid>
       </Container>
-
-      {/* Article Reader Dialog */}
-      <Dialog
-        open={Boolean(activeArticle)}
-        onClose={() => setActiveArticle(null)}
-        maxWidth="sm"
-        fullWidth
-        slotProps={{
-          paper: {
-            sx: {
-              backgroundColor: "#FAF8F4",
-              color: AppColors.TEXT_DARK,
-              border: "1px solid rgba(17, 17, 17, 0.16)",
-              borderRadius: 0,
-              p: { xs: 3, md: 4 },
-            },
-          },
-        }}
-      >
-        {activeArticle && (
-          <Box>
-            <IconButton
-              aria-label="Close article"
-              onClick={() => setActiveArticle(null)}
-              sx={{
-                position: "absolute",
-                top: 12,
-                right: 12,
-                color: AppColors.TEXT_DARK,
-              }}
-            >
-              <CloseIcon />
-            </IconButton>
-            <Typography
-              variant="overline"
-              sx={{ color: AppColors.ACCENT, display: "block", mb: 1 }}
-            >
-              {activeArticle.tag} · {activeArticle.readTime}
-            </Typography>
-            <Typography
-              variant="h4"
-              sx={{ fontFamily: "var(--font-serif)", mb: 3 }}
-            >
-              {activeArticle.title}
-            </Typography>
-            <Stack spacing={2}>
-              {activeArticle.content.map((para, i) => (
-                <Typography
-                  key={i}
-                  variant="body1"
-                  sx={{
-                    color: "rgba(17, 17, 17, 0.78)",
-                    lineHeight: 1.85,
-                    fontSize: "0.96rem",
-                  }}
-                >
-                  {para}
-                </Typography>
-              ))}
-            </Stack>
-          </Box>
-        )}
-      </Dialog>
     </Box>
   );
 }

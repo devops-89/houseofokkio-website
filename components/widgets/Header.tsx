@@ -20,14 +20,21 @@ import logo from "@/logo/logo.png";
 import Image from "next/image";
 import CartDrawer from "./CartDrawer";
 
-const DARK_SECTION_IDS = ["footer"];
+const isDarkColor = (bg: string): boolean => {
+  const match = bg.match(/\d+(\.\d+)?/g);
+  if (!match || match.length < 3) return false;
+  const [r, g, b] = match.map(Number);
+  const alpha = match[3] !== undefined ? Number(match[3]) : 1;
+  if (alpha < 0.2) return false;
+  return (r * 299 + g * 587 + b * 114) / 1000 < 128;
+};
 
 const NAV_ITEMS = [
   { label: "GLASSES", href: "/#showcase" },
-  { label: "CHAPTERS", href: "/#story" },
-  { label: "BRANDS", href: "/#brands" },
+  { label: "GALLERY", href: "/#gallery" },
   { label: "SERVICES", href: "/#services" },
-  { label: "JOURNAL", href: "/#journal" },
+  { label: "FAQ", href: "/#faq" },
+  { label: "BLOG", href: "/#journal" },
   { label: "CONTACT", href: "/#footer" },
 ];
 
@@ -39,12 +46,20 @@ export default function Header() {
   useEffect(() => {
     const checkHeaderBackground = () => {
       const probeY = 36;
-      const inDarkSection = DARK_SECTION_IDS.some((id) => {
-        const el = document.getElementById(id);
-        if (!el) return false;
+      const sections = Array.from(
+        document.querySelectorAll<HTMLElement>("section, footer")
+      );
+      let inDarkSection = false;
+      for (const el of sections) {
         const rect = el.getBoundingClientRect();
-        return rect.top <= probeY && rect.bottom >= probeY;
-      });
+        if (rect.top <= probeY && rect.bottom >= probeY) {
+          const bg = window.getComputedStyle(el).backgroundColor;
+          if (isDarkColor(bg)) {
+            inDarkSection = true;
+            break;
+          }
+        }
+      }
       setIsDarkBg(inDarkSection);
     };
 

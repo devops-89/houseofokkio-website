@@ -1,9 +1,11 @@
 import HeroSection from "./HeroSection";
 import VisionSection from "./VisionSection";
 import CollectionsSection from "./CollectionsSection";
-import StoryChaptersSection from "./StoryChaptersSection";
-import BrandsSection from "./BrandsSection";
+import CreationsSection from "./CreationsSection";
 import ServicesSection from "./ServicesSection";
+import GallerySection from "./GallerySection";
+import TestimonialsSection from "./TestimonialsSection";
+import FAQSection from "./FAQSection";
 import JournalSection from "./JournalSection";
 
 export default function HomeLayout() {
@@ -12,9 +14,11 @@ export default function HomeLayout() {
       <HeroSection />
       <VisionSection />
       <CollectionsSection />
-      <StoryChaptersSection />
-      <BrandsSection />
+      <CreationsSection />
       <ServicesSection />
+      <GallerySection />
+      <TestimonialsSection />
+      <FAQSection />
       <JournalSection />
     </>
   );

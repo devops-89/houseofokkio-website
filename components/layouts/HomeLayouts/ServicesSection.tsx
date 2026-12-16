@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import {
   Box,
   Container,
@@ -12,71 +12,83 @@ import {
   MenuItem,
   IconButton,
   Alert,
+  Chip,
 } from "@mui/material";
-import AppButton from "@/components/widgets/AppButton";
-import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import FaceRetouchingNaturalIcon from "@mui/icons-material/FaceRetouchingNatural";
-import TuneOutlinedIcon from "@mui/icons-material/TuneOutlined";
-import AutoAwesomeOutlinedIcon from "@mui/icons-material/AutoAwesomeOutlined";
-import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
-import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CloseIcon from "@mui/icons-material/Close";
+import { motion } from "framer-motion";
+import AppButton from "@/components/widgets/AppButton";
+import { AppColors } from "@/utils/enum";
 
 const SERVICES = [
   {
-    icon: VisibilityOutlinedIcon,
     code: "01",
-    title: "Zeiss Vision Expertise",
+    title: "ZEISS Vision Expertise",
+    badge: "0.01D Digital Precision",
     description:
-      "Computerized eye examinations and digital refraction calibrated to your daily visual habits, screen exposure, and driving needs.",
+      "Computerized eye examinations and digital refraction calibrated to your daily visual habits, screen exposure, and night-driving clarity.",
   },
   {
-    icon: FaceRetouchingNaturalIcon,
     code: "02",
-    title: "Custom Face-Mapping",
+    title: "Personalized Eye Examination",
+    badge: "Clinical Optometry",
     description:
-      "Precision bridge, temple, and pupillary-distance mapping to pair your facial geometry with bespoke frame proportions.",
+      "Comprehensive binocular vision assessment and colour-vision testing tailored to match your exact prescription with all-day comfort.",
   },
   {
-    icon: AutoAwesomeOutlinedIcon,
     code: "03",
-    title: "Prescription & Coatings",
+    title: "Prescription Lenses & Coatings",
+    badge: "DuraVision · BlueGuard",
     description:
-      "Single-vision, progressive, and blue-light filtering Zeiss lenses with anti-reflective DuraVision and UV protection.",
+      "Single-vision, bifocal, and progressive Zeiss lenses engineered with ultra-clear anti-reflective coatings, blue-light filters, and UV400 protection.",
   },
   {
-    icon: TuneOutlinedIcon,
     code: "04",
-    title: "Frame & Lens Replacement",
+    title: "Custom Face-Mapping",
+    badge: "Bespoke Frame Fit",
     description:
-      "Seamless fitting of new custom prescription or sun-tinted lenses into your cherished existing designer frames.",
+      "Millimetre-accurate bridge, temple, and pupillary-distance mapping to pair your facial geometry with balanced frame proportions.",
   },
   {
-    icon: ShieldOutlinedIcon,
     code: "05",
-    title: "Sports & Safety Optics",
+    title: "Complimentary Adjustments & Care",
+    badge: "Lifetime Atelier Service",
     description:
-      "High-wrap impact-resistant vision care engineered for golf, cycling, driving, and specialized occupational clarity.",
-  },
-  {
-    icon: BuildOutlinedIcon,
-    code: "06",
-    title: "Complimentary Adjustments",
-    description:
-      "Ultrasonic deep cleaning, nose-pad replacement, and micro-hinge alignment for lasting all-day comfort.",
+      "Ultrasonic deep cleaning, nose-pad replacement, micro-hinge alignment, and custom lens replacement for your cherished frames.",
   },
 ];
 
 export default function ServicesSection() {
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [bookingOpen, setBookingOpen] = useState(false);
+
+  const handleRowHover = (idx: number) => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      setActiveIdx(idx);
+    }, 65);
+  };
+
+  const handleRowClick = (idx: number) => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    setActiveIdx(idx);
+  };
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
-    service: "Zeiss Vision Expertise",
+    service: SERVICES[0].title,
     date: "",
   });
+
+  const handleOpenBooking = (serviceTitle?: string) => {
+    if (serviceTitle) {
+      setFormData((p) => ({ ...p, service: serviceTitle }));
+    }
+    setBookingOpen(true);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -93,137 +105,278 @@ export default function ServicesSection() {
       id="services"
       component="section"
       sx={{
-        backgroundColor: "#F4F1EA",
-        color: "#111111",
+        backgroundColor: AppColors.BACKGROUND,
+        color: AppColors.TEXT_PRIMARY,
         py: { xs: 10, md: 16 },
         px: { xs: 2, md: 4 },
-        borderTop: "1px solid rgba(17, 17, 17, 0.1)",
+        borderTop: "1px solid rgba(244, 241, 234, 0.08)",
       }}
     >
       <Container maxWidth="lg">
+        {/* Top Editorial Header */}
         <Grid
           container
-          spacing={4}
+          spacing={{ xs: 4, md: 6 }}
           sx={{ mb: { xs: 6, md: 9 }, alignItems: "flex-end" }}
         >
           <Grid size={{ xs: 12, md: 7 }}>
             <Typography
               variant="overline"
               sx={{
-                color: "#8C6F47",
+                color: AppColors.SECONDARY,
                 display: "block",
                 mb: 1.5,
                 letterSpacing: "0.24em",
                 fontWeight: 600,
               }}
             >
-              PRECISION OPTICS & CARE
+              OPTICAL EXPERIENCE
             </Typography>
             <Typography
               variant="h2"
               sx={{
                 fontFamily: "var(--font-serif)",
-                fontSize: { xs: "2.3rem", sm: "2.9rem", md: "3.5rem" },
-                lineHeight: 1.04,
-                color: "#111111",
+                fontSize: { xs: "36px", sm: "46px", md: "56px" },
+                lineHeight: 1.05,
+                color: AppColors.TEXT_PRIMARY,
               }}
             >
-              Bespoke Eye Care,
-              <br />
-              Engineered by Zeiss.
+              Experience Vision{" "}
+              <Box component="span" sx={{ color: AppColors.SECONDARY }}>
+                Like Never Before
+              </Box>
             </Typography>
           </Grid>
-          <Grid size={{ xs: 12, md: 5 }}>
-            <Typography
-              variant="body2"
-              sx={{
-                color: "rgba(17, 17, 17, 0.72)",
-                lineHeight: 1.8,
-                mb: 3,
-                fontSize: "0.95rem",
-              }}
-            >
-              Beyond curated couture frames, our Sector 120 Noida atelier offers
-              clinical-grade diagnostics and custom lens craftsmanship.
-            </Typography>
+
+          <Grid
+            size={{ xs: 12, md: 5 }}
+            sx={{
+              display: "flex",
+              justifyContent: { xs: "flex-start", md: "flex-end" },
+            }}
+          >
             <AppButton
               variant="contained"
               endIcon={<ArrowOutwardIcon sx={{ fontSize: 16 }} />}
-              onClick={() => setBookingOpen(true)}
-              sx={{
-                backgroundColor: "#111111",
-                color: "#F4F1EA",
-                "&:hover": { backgroundColor: "#2C2C2C" },
-              }}
+              onClick={() => handleOpenBooking()}
             >
               Book Eye Consultation
             </AppButton>
           </Grid>
         </Grid>
 
-        <Grid container spacing={3}>
-          {SERVICES.map((service) => {
-            const Icon = service.icon;
+        {/* Full-Width Kinetic Hover-Reveal Rows */}
+        <Box sx={{ borderTop: "1px solid rgba(244, 241, 234, 0.12)" }}>
+          {SERVICES.map((service, idx) => {
+            const isActive = activeIdx === idx;
             return (
-              <Grid key={service.code} size={{ xs: 12, sm: 6, md: 4 }}>
+              <Box
+                key={service.code}
+                onMouseEnter={() => handleRowHover(idx)}
+                onClick={() => handleRowClick(idx)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleRowClick(idx);
+                  }
+                }}
+                sx={{
+                  position: "relative",
+                  cursor: "pointer",
+                  borderBottom: "1px solid rgba(244, 241, 234, 0.12)",
+                  px: { xs: 2, sm: 3, md: 4 },
+                  py: { xs: 2.8, md: 3.6 },
+                }}
+              >
+                {/* Gliding Shared Background */}
+                {isActive && (
+                  <motion.div
+                    layoutId="activeServiceBg"
+                    transition={{
+                      type: "spring",
+                      stiffness: 140,
+                      damping: 26,
+                      mass: 0.9,
+                    }}
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      backgroundColor: "rgba(255, 255, 255, 0.035)",
+                      pointerEvents: "none",
+                    }}
+                  />
+                )}
+
+                {/* Top Animated Gold Hairline */}
                 <Box
                   sx={{
-                    p: { xs: 3, md: 3.5 },
-                    height: "100%",
-                    border: "1px solid rgba(17, 17, 17, 0.14)",
-                    backgroundColor: "#FAF8F4",
-                    transition: "all 0.35s ease",
-                    "&:hover": {
-                      borderColor: "#111111",
-                      backgroundColor: "#FFFFFF",
-                    },
+                    position: "absolute",
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: "2px",
+                    backgroundColor: AppColors.SECONDARY,
+                    transform: isActive ? "scaleX(1)" : "scaleX(0)",
+                    transformOrigin: "left",
+                    transition:
+                      "transform 1.15s cubic-bezier(0.4, 0, 0.2, 1)",
+                  }}
+                />
+
+                <Stack
+                  direction="row"
+                  spacing={{ xs: 2, md: 4 }}
+                  sx={{
+                    position: "relative",
+                    zIndex: 1,
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
                   <Stack
                     direction="row"
-                    sx={{
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      mb: 2.5,
-                    }}
+                    spacing={{ xs: 2, md: 4 }}
+                    sx={{ alignItems: "baseline", minWidth: 0 }}
                   >
-                    <Icon sx={{ fontSize: 24, color: "#8C6F47" }} />
                     <Typography
                       sx={{
                         fontFamily: "var(--font-serif)",
-                        fontSize: "1.1rem",
-                        color: "rgba(17, 17, 17, 0.45)",
+                        fontSize: { xs: "1rem", md: "1.15rem" },
+                        color: isActive
+                          ? AppColors.SECONDARY
+                          : "rgba(244, 241, 234, 0.4)",
+                        transition: "color 0.4s ease",
+                        flexShrink: 0,
                       }}
                     >
                       {service.code}
                     </Typography>
+
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: { xs: "1.35rem", sm: "1.7rem", md: "2.1rem" },
+                        color: AppColors.TEXT_PRIMARY,
+                        lineHeight: 1.2,
+                        transition:
+                          "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                        transform: isActive
+                          ? "translateX(8px)"
+                          : "translateX(0px)",
+                      }}
+                    >
+                      {service.title}
+                    </Typography>
                   </Stack>
-                  <Typography
-                    variant="h6"
+
+                  {/* Right Circular Champagne Gold Arrow */}
+                  <Box
                     sx={{
-                      fontFamily: "var(--font-serif)",
-                      fontSize: "1.45rem",
-                      color: "#111111",
-                      mb: 1,
+                      width: { xs: 36, md: 42 },
+                      height: { xs: 36, md: 42 },
+                      borderRadius: "50%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                      backgroundColor: isActive
+                        ? AppColors.SECONDARY
+                        : "rgba(200, 176, 138, 0.14)",
+                      color: isActive
+                        ? AppColors.BACKGROUND
+                        : AppColors.SECONDARY,
+                      transform: isActive ? "rotate(-45deg)" : "rotate(0deg)",
+                      transition:
+                        "all 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
                     }}
                   >
-                    {service.title}
-                  </Typography>
-                  <Typography
-                    variant="body2"
-                    sx={{
-                      color: "rgba(17, 17, 17, 0.72)",
-                      lineHeight: 1.75,
-                      fontSize: "0.88rem",
-                    }}
-                  >
-                    {service.description}
-                  </Typography>
+                    <ArrowForwardIcon sx={{ fontSize: { xs: 16, md: 18 } }} />
+                  </Box>
+                </Stack>
+
+                {/* Silky Interruptible Grid-Row Expand */}
+                <Box
+                  sx={{
+                    position: "relative",
+                    zIndex: 1,
+                    display: "grid",
+                    gridTemplateRows: isActive ? "1fr" : "0fr",
+                    transition:
+                      "grid-template-rows 0.75s cubic-bezier(0.16, 1, 0.3, 1)",
+                  }}
+                >
+                  <Box sx={{ overflow: "hidden" }}>
+                    <Stack
+                      direction={{ xs: "column", md: "row" }}
+                      spacing={{ xs: 2, md: 4 }}
+                      sx={{
+                        pt: 2.5,
+                        pl: { xs: 0, sm: 5.5, md: 6.5 },
+                        justifyContent: "space-between",
+                        alignItems: { xs: "flex-start", md: "center" },
+                        opacity: isActive ? 1 : 0,
+                        transform: isActive
+                          ? "translateY(0px)"
+                          : "translateY(8px)",
+                        transition:
+                          "opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)",
+                      }}
+                    >
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          color: "rgba(244, 241, 234, 0.7)",
+                          lineHeight: 1.85,
+                          fontSize: { xs: "15px", md: "16px" },
+                          maxWidth: 620,
+                        }}
+                      >
+                        {service.description}
+                      </Typography>
+
+                      <Stack
+                        direction="row"
+                        spacing={1.5}
+                        sx={{ alignItems: "center", flexShrink: 0 }}
+                      >
+                        <Chip
+                          label={service.badge}
+                          size="small"
+                          sx={{
+                            borderRadius: 0,
+                            backgroundColor: "rgba(200, 176, 138, 0.12)",
+                            color: AppColors.SECONDARY,
+                            border: "1px solid rgba(200, 176, 138, 0.3)",
+                            fontSize: "0.66rem",
+                            letterSpacing: "0.12em",
+                            textTransform: "uppercase",
+                          }}
+                        />
+                        <AppButton
+                          variant="outlined"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleOpenBooking(service.title);
+                          }}
+                          sx={{
+                            py: 0.9,
+                            px: 2,
+                            fontSize: "0.68rem",
+                          }}
+                        >
+                          Book
+                        </AppButton>
+                      </Stack>
+                    </Stack>
+                  </Box>
                 </Box>
-              </Grid>
+              </Box>
             );
           })}
-        </Grid>
+        </Box>
       </Container>
 
       {/* Consultation Booking Dialog */}
@@ -236,7 +389,7 @@ export default function ServicesSection() {
           paper: {
             sx: {
               backgroundColor: "#0B0B0B",
-              color: "#F4F1EA",
+              color: AppColors.TEXT_PRIMARY,
               border: "1px solid rgba(200, 176, 138, 0.35)",
               borderRadius: 0,
               p: 3,
@@ -247,14 +400,19 @@ export default function ServicesSection() {
         <IconButton
           aria-label="Close booking dialog"
           onClick={handleClose}
-          sx={{ position: "absolute", top: 10, right: 10, color: "#F4F1EA" }}
+          sx={{
+            position: "absolute",
+            top: 10,
+            right: 10,
+            color: AppColors.PRIMARY,
+          }}
         >
           <CloseIcon />
         </IconButton>
 
         <Typography
           variant="overline"
-          sx={{ color: "#C8B08A", display: "block", mb: 0.5 }}
+          sx={{ color: AppColors.SECONDARY, display: "block", mb: 0.5 }}
         >
           NOIDA ATELIER · SECTOR 120
         </Typography>
@@ -269,9 +427,9 @@ export default function ServicesSection() {
               sx={{
                 borderRadius: 0,
                 backgroundColor: "rgba(200, 176, 138, 0.14)",
-                color: "#F4F1EA",
-                border: "1px solid #C8B08A",
-                "& .MuiAlert-icon": { color: "#C8B08A" },
+                color: AppColors.TEXT_PRIMARY,
+                border: `1px solid ${AppColors.SECONDARY}`,
+                "& .MuiAlert-icon": { color: AppColors.SECONDARY },
               }}
             >
               Thank you, {formData.name || "Guest"}. Our optometry team will

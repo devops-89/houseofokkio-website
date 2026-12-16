@@ -215,7 +215,7 @@ export default function HeroSection() {
         }}
       >
         {/* Top Centered Serif Headline */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={activeProduct.id + "-title"}
             initial={{ opacity: 0, y: 16 }}
@@ -252,7 +252,7 @@ export default function HeroSection() {
           }}
         >
           {/* Giant White Soft-Glow Word Behind Glasses */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeProduct.id + "-word"}
               initial={{ opacity: 0, scale: 0.92 }}
@@ -286,7 +286,7 @@ export default function HeroSection() {
           </AnimatePresence>
 
           {/* Centered Product Image */}
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeProduct.id + "-img"}
               initial={{ opacity: 0, y: direction * 30, scale: 0.9 }}
