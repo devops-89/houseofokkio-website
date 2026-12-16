@@ -1,13 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Container, Grid, Typography, Stack } from "@mui/material";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import {
   motion,
   AnimatePresence,
-  animate,
-  useInView,
   useMotionValue,
   useSpring,
   useTransform,
@@ -64,23 +62,9 @@ function AnimatedCount({
   target: number;
   suffix: string;
 }) {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    const controls = animate(0, target, {
-      duration: 1.2,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (val) => setDisplay(Math.round(val)),
-    });
-    return () => controls.stop();
-  }, [isInView, target]);
-
   return (
-    <span ref={ref}>
-      {display}
+    <span>
+      {target}
       {suffix}
     </span>
   );
@@ -141,12 +125,7 @@ export default function VisionSection() {
         >
           {/* Left: Editorial Manifesto + Interactive Pillar Selector */}
           <Grid size={{ xs: 12, md: 6 }}>
-            <motion.div
-              initial={{ opacity: 0, y: 28 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
-              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <Box>
               <Typography
                 variant="overline"
                 sx={{
@@ -287,7 +266,7 @@ export default function VisionSection() {
               >
                 Explore Collection
               </AppButton>
-            </motion.div>
+            </Box>
           </Grid>
 
           {/* Right: Luxury Editorial Arch Visual Stage */}
@@ -307,10 +286,6 @@ export default function VisionSection() {
                   rotateY,
                   transformStyle: "preserve-3d",
                 }}
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Box
                   sx={{
@@ -342,7 +317,7 @@ export default function VisionSection() {
                       my: 2,
                     }}
                   >
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.img
                         key={activeStat.code}
                         src={activeStat.image}
@@ -375,7 +350,7 @@ export default function VisionSection() {
                       border: "1px solid rgba(17, 17, 17, 0.1)",
                     }}
                   >
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={activeStat.code}
                         initial={{ opacity: 0, y: 10 }}

@@ -145,13 +145,7 @@ function CreationCard({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40, clipPath: "inset(8% 0% 8% 0%)" }}
-      whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
-      style={{ perspective: "1100px" }}
-    >
+    <Box sx={{ perspective: "1100px" }}>
       <motion.div
         style={{
           rotateX,
@@ -431,7 +425,7 @@ function CreationCard({
           </Box>
         </Box>
       </motion.div>
-    </motion.div>
+    </Box>
   );
 }
 
@@ -467,12 +461,7 @@ export default function CreationsSection() {
     >
       <Container maxWidth="lg">
         {/* Centered Monumental Editorial Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <Box>
           <Box
             sx={{
               textAlign: "center",
@@ -527,7 +516,7 @@ export default function CreationsSection() {
               sophistication.
             </Typography>
           </Box>
-        </motion.div>
+        </Box>
 
         {/* Staggered 2x2 Lookbook Grid with Opposite Scroll Parallax */}
         <Grid container spacing={{ xs: 4, md: 5 }} sx={{ alignItems: "flex-start" }}>

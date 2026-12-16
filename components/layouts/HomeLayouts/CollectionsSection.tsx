@@ -159,10 +159,6 @@ function StackingCollectionCard({
           rotateY,
           transformStyle: "preserve-3d",
         }}
-        initial={{ opacity: 0, y: 50, clipPath: "inset(8% 0% 8% 0%)" }}
-        whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0%)" }}
-        viewport={{ once: true, amount: 0.02, margin: "80px 0px" }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
       >
         <Box
           onClick={onSelect}
