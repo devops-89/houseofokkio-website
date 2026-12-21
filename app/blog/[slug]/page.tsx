@@ -9,7 +9,7 @@ import Header from "@/components/widgets/Header";
 import Footer from "@/components/widgets/Footer";
 import { AppColors } from "@/utils/enum";
 import { BLOG_POSTS, getBlogBySlug, getRelatedBlogs } from "@/assets/data/blogs";
-
+//sadfghjfdrfeds
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
 }
